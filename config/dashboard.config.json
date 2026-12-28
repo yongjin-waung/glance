@@ -1,5 +1,5 @@
 {
-  "units": "F",
+  "units": "C",
   "timeFormat": "12h",
   "idleResetSeconds": 60,
   "nightMode": {
@@ -67,12 +67,12 @@
   },
   "cities": [
     {
-      "id": "sunnyvale",
-      "name": "Sunnyvale",
-      "region": "CA",
-      "lat": 37.3688,
-      "lon": -122.0363,
-      "timezone": "America/Los_Angeles"
+      "id": "seoul",
+      "name": "서울",
+      "region": "동대문구",
+      "lat": 37.5744,
+      "lon": 127.0396,
+      "timezone": "Asia/Seoul"
     },
     {
       "id": "los-angeles",
