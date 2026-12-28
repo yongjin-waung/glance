@@ -74,6 +74,7 @@ type CityWeather struct {
 	RainNowcast         string           `json:"rainNowcast,omitempty"`
 	USAqi               *int             `json:"usAqi"`
 	PM25                *float64         `json:"pm25"`
+	PM10                *float64         `json:"pm10"`
 	UVIndex             *float64         `json:"uvIndex"`
 	Hourly              []HourlyForecast `json:"hourly"`
 	Daily               []DailyForecast  `json:"daily"`
@@ -142,6 +143,7 @@ type omAirLocation struct {
 type omAirCurrent struct {
 	USAqi   *int     `json:"us_aqi"`
 	PM25    *float64 `json:"pm2_5"`
+	PM10    *float64 `json:"pm10"`
 	UVIndex *float64 `json:"uv_index"`
 }
 
@@ -289,7 +291,7 @@ func fetchAllWeather(cities []config.CityConfig) ([]CityWeather, error) {
 		params.Set("latitude", latCSV)
 		params.Set("longitude", lonCSV)
 		params.Set("timezone", "auto")
-		params.Set("current", "us_aqi,pm2_5,uv_index")
+		params.Set("current", "us_aqi,pm2_5,pm10,uv_index")
 
 		body, err := weatherHTTPGet(openMeteoAirURL + "?" + params.Encode())
 		if err != nil {
@@ -386,11 +388,12 @@ func mapLocationWeather(cityID string, loc omLocation, air *omAirLocation) CityW
 	}
 
 	var usAqi *int
-	var pm25 *float64
+	var pm25, pm10 *float64
 	var uvIndex *float64
 	if air != nil {
 		usAqi = air.Current.USAqi
 		pm25 = air.Current.PM25
+		pm10 = air.Current.PM10
 		uvIndex = air.Current.UVIndex
 	}
 
@@ -416,6 +419,7 @@ func mapLocationWeather(cityID string, loc omLocation, air *omAirLocation) CityW
 		RainNowcast:         computeRainNowcast(loc.Current.Time, loc.Minutely15),
 		USAqi:               usAqi,
 		PM25:                pm25,
+		PM10:                pm10,
 		UVIndex:             uvIndex,
 		Hourly:              extractNextHours(loc.Current.Time, loc.Hourly, 24),
 		Daily:               extractDailyForecast(loc.Daily, todayIdx, 5),

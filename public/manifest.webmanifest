@@ -1,7 +1,7 @@
 {
-  "name": "Glance",
-  "short_name": "Glance",
-  "description": "Ambient personal wall dashboard",
+  "name": "서울 한눈에",
+  "short_name": "서울 한눈에",
+  "description": "서울 날씨와 달력, 뉴스 및 금융 정보",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

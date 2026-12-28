@@ -1,6 +1,6 @@
 /* Minimal Safari 12-safe Service Worker (ES5) */
-var CACHE_NAME = 'glance-shell-v5';
-var API_CACHE = 'glance-api-v5';
+var CACHE_NAME = 'glance-shell-seoul6';
+var API_CACHE = 'glance-api-seoul6';
 
 function isLocalDevHost() {
   var host = self.location && self.location.hostname ? self.location.hostname : '';
@@ -61,7 +61,7 @@ self.addEventListener('fetch', function (event) {
 
   /* Never cache /api/auth, /api/summary, private /api/calendar, or private /api/photos responses */
   if (
-    url.indexOf(apiPrefix + 'auth') === 0 ||
+    url.indexOf(apiPrefix + 'seoul') === 0 || url.indexOf(apiPrefix + 'weather') === 0 || url.indexOf(apiPrefix + 'auth') === 0 ||
     url.indexOf(apiPrefix + 'calendar') === 0 ||
     url.indexOf(apiPrefix + 'photos') === 0 ||
     url.indexOf(apiPrefix + 'summary') === 0

@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -7,8 +7,11 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="Glance" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="서울 한눈에" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="color-scheme" content="dark" />
     <meta name="darkreader-lock" />
@@ -23,26 +26,96 @@
       href="/icons/splash-ipad-landscape.png"
       media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"
     />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-    <title>Glance</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="/icons/icon-192.png"
+    />
+    <title>서울 한눈에</title>
     <script>
-      if (typeof globalThis === 'undefined') { window.globalThis = window; }
-      if (window.navigator && window.navigator.standalone) {
-        document.documentElement.classList.add('ios-standalone');
+      if (typeof globalThis === "undefined") {
+        window.globalThis = window;
       }
-      window.addEventListener('error', function (e) {
-        var root = document.getElementById('app');
+      if (window.navigator && window.navigator.standalone) {
+        document.documentElement.classList.add("ios-standalone");
+      }
+      window.addEventListener("error", function (e) {
+        var root = document.getElementById("app");
         if (root && !root.firstChild) {
-          root.style.color = '#fff';
-          root.style.padding = '24px';
-          root.style.fontFamily = '-apple-system, sans-serif';
-          root.innerText = 'Glance error: ' + (e && e.message ? e.message : 'Unknown error');
+          root.style.color = "#fff";
+          root.style.padding = "24px";
+          root.style.fontFamily = "-apple-system, sans-serif";
+          root.innerText =
+            "화면 오류: " + (e && e.message ? e.message : "알 수 없는 오류");
         }
       });
     </script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="lock">
+      <h2>서울 한눈에</h2>
+      <p id="notice">접속 확인 중…</p>
+      <form id="login" hidden>
+        <input
+          type="password"
+          id="pin"
+          inputmode="numeric"
+          pattern="[0-9]{4}"
+          maxlength="4"
+          placeholder="비밀번호 4자리"
+          required
+        /><button>열기</button>
+      </form>
+    </div>
+    <main hidden id="board">
+      <header>
+        <div>
+          <b>●　서울 · 동대문구</b>
+          <div
+            id="clock"
+            role="button"
+            tabindex="0"
+            aria-label="큰 시계 전환"
+          ></div>
+          <div id="date"></div>
+        </div>
+        <div id="current">날씨 확인 중…</div>
+        <div id="dust"></div>
+      </header>
+      <section
+        id="hours"
+        role="button"
+        tabindex="0"
+        aria-label="시간별 예보와 5일 예보 전환"
+      ></section>
+      <div class="cols">
+        <article>
+          <div class="bar">
+            <button id="prev" aria-label="이전 달">‹</button
+            ><strong id="month"></strong
+            ><button id="next" aria-label="다음 달">›</button
+            ><button id="today">오늘</button>
+          </div>
+          <div id="days"></div>
+          <div id="holiday"></div>
+        </article>
+        <aside>
+          <section id="prices">시세 확인 중…</section>
+          <article id="paper">
+            <div class="bar">
+              <strong>주요 뉴스</strong><button id="source">전체</button
+              ><button id="more">다음 기사</button>
+            </div>
+            <div id="news"></div>
+          </article>
+        </aside>
+      </div>
+      <footer>
+        <span id="status"></span><button id="refresh">새로고침</button>
+      </footer>
+    </main>
+    <script src="/seoul-calendar.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -54,6 +54,7 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/auth", handler.AuthHandler)
+	mux.HandleFunc("/api/seoul", handler.SeoulHandler)
 	mux.HandleFunc("/api/weather", handler.WeatherHandler)
 	mux.HandleFunc("/api/stocks", handler.StocksHandler)
 	mux.HandleFunc("/api/calendar", handler.CalendarHandler)

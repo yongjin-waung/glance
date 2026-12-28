@@ -150,7 +150,7 @@ func TestWeatherHandlerEndToEnd(t *testing.T) {
 	]`
 
 	mockAir := `[
-		{"current":{"us_aqi":28,"pm2_5":6.4,"uv_index":0.0}},
+		{"current":{"us_aqi":28,"pm10":32,"pm2_5":6.4,"uv_index":0.0}},
 		{"current":{"us_aqi":34,"pm2_5":8.1,"uv_index":0.0}},
 		{"current":{"us_aqi":72,"pm2_5":22.5,"uv_index":3.4}},
 		{"current":{"us_aqi":24,"pm2_5":5.2,"uv_index":2.1}}
@@ -169,7 +169,7 @@ func TestWeatherHandlerEndToEnd(t *testing.T) {
 			for len(items) < count && len(items) > 0 {
 				items = append(items, items[len(items)-1])
 			}
-			outBytes, _ := json.Marshal(items)
+			outBytes, _ := json.Marshal(items[:count])
 			return &http.Response{
 				StatusCode: http.StatusOK,
 				Header:     http.Header{"Content-Type": []string{"application/json"}},
@@ -196,8 +196,8 @@ func TestWeatherHandlerEndToEnd(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &parsed); err != nil {
 		t.Fatalf("invalid json response: %v", err)
 	}
-	if len(parsed.Weather) != 8 {
-		t.Fatalf("expected 8 cities weather, got %d", len(parsed.Weather))
+	if len(parsed.Weather) != 1 {
+		t.Fatalf("expected 1 city weather, got %d", len(parsed.Weather))
 	}
 
 	sv := parsed.Weather[0]
@@ -210,7 +210,7 @@ func TestWeatherHandlerEndToEnd(t *testing.T) {
 	if sv.TempDeltaYesterdayC == nil || math.Abs(*sv.TempDeltaYesterdayC-(-2.0)) > 0.01 {
 		t.Fatalf("expected temp delta -2.0C, got %+v", sv.TempDeltaYesterdayC)
 	}
-	if sv.PM25 == nil || math.Abs(*sv.PM25-6.4) > 0.01 {
+	if sv.PM10 == nil || *sv.PM10 != 32 || sv.PM25 == nil || math.Abs(*sv.PM25-6.4) > 0.01 {
 		t.Fatalf("expected sunnyvale PM2.5 6.4, got %+v", sv.PM25)
 	}
 
