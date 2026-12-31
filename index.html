@@ -69,53 +69,9 @@
       </form>
     </div>
     <main hidden id="board">
-      <header>
-        <div>
-          <b>●　서울 · 동대문구</b>
-          <div
-            id="clock"
-            role="button"
-            tabindex="0"
-            aria-label="큰 시계 전환"
-          ></div>
-          <div id="date"></div>
-        </div>
-        <div id="current">날씨 확인 중…</div>
-        <div id="dust"></div>
-      </header>
-      <section
-        id="hours"
-        role="button"
-        tabindex="0"
-        aria-label="시간별 예보와 5일 예보 전환"
-      ></section>
-      <div class="cols">
-        <article>
-          <div class="bar">
-            <button id="prev" aria-label="이전 달">‹</button
-            ><strong id="month"></strong
-            ><button id="next" aria-label="다음 달">›</button
-            ><button id="today">오늘</button>
-          </div>
-          <div id="days"></div>
-          <div id="holiday"></div>
-        </article>
-        <aside>
-          <section id="prices">시세 확인 중…</section>
-          <article id="paper">
-            <div class="bar">
-              <strong>주요 뉴스</strong><button id="source">전체</button
-              ><button id="more">다음 기사</button>
-            </div>
-            <div id="news"></div>
-          </article>
-        </aside>
-      </div>
-      <footer>
-        <span id="status"></span><button id="refresh">새로고침</button>
-      </footer>
-    </main>
-    <script src="/seoul-calendar.js"></script>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="period"></div>
+<div id="clock"></div>
+<div id="temps"><section>오늘 · <strong id="sky0">–</strong><br>최저 <b id="low0">–</b>　최고 <b id="high0">–</b></section><section>내일 · <strong id="sky1">–</strong><br>최저 <b id="low1">–</b>　최고 <b id="high1">–</b></section></div>
+<a href="https://open-meteo.com/">서울 동대문구 · Open-Meteo</a>
+</main><script type="module" src="/src/main.tsx"></script></body></html>

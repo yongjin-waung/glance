@@ -1,6 +1,6 @@
 /* Minimal Safari 12-safe Service Worker (ES5) */
-var CACHE_NAME = 'glance-shell-seoul6';
-var API_CACHE = 'glance-api-seoul6';
+var CACHE_NAME = 'glance-shell-sky10';
+var API_CACHE = 'glance-api-sky10';
 
 function isLocalDevHost() {
   var host = self.location && self.location.hostname ? self.location.hostname : '';
